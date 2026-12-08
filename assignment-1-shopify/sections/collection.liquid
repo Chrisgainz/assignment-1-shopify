@@ -5,15 +5,20 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
+<div
+  class="collection-page"
+  style="background-image: url('https://cdn.shopify.com/s/files/1/1012/8549/5117/files/collections.png?v=1796718878');"
+>
+  <h1 class="collection-title">{{ collection.title }}</h1>
 
-<div class="collection-products">
+  <div class="collection-products">
+
   {% paginate collection.products by 20 %}
     {% for product in collection.products %}
       <div class="collection-product">
         {% if product.featured_image %}
           {% render 'image',
-            class: 'collection-product__image',
+            class: 'collection-product_image',
             image: product.featured_image,
             url: product.url,
             width: 400,
@@ -21,8 +26,8 @@
             crop: 'center'
           %}
         {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
+        <div class="collection-product_content">
+          <p id= "product_name">{{ product.title | escape | link_to: product.url }}</p>
           <p>{{ product.price | money }}</p>
         </div>
       </div>
@@ -30,13 +35,49 @@
 
     {{ paginate | default_pagination }}
   {% endpaginate %}
+    </div>
 </div>
 
+
 {% stylesheet %}
-  .collection-products {
+
+.collection-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+
+.collection-title {
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.collection-products {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 3rem 2rem;
   }
+
+.collection_product_content {
+  padding: 1rem;
+  color: white;
+}
+
+.collection-product {
+  background-color: #091A68;
+  border: 3px groove #00F5FF;
+  padding: 1rem;
+}
+
+
+.collection_product_content p {
+  margin: 0.5rem 0;
+}
+
 {% endstylesheet %}
 
 {% schema %}
