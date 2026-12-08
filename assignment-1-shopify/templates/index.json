@@ -3,7 +3,10 @@
   "sections": {
     "main": {
       "type": "homepage-hero",
-      "settings": {}
+      "settings": {
+        "heading": "",
+        "background_image": "shopify://shop_images/index.png"
+      }
     }
   },
   "order": [
