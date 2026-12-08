@@ -1,0 +1,61 @@
+
+
+<section
+  class="hero"
+  {% if section.settings.background_image != blank %}
+    style="background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');"
+  {% endif %}
+>
+  <div class="hero__content">
+    <h1>{{ section.settings.heading }}</h1>
+  </div>
+</section>
+
+
+{% stylesheet %}
+  .hero {
+    min-height: 600px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero__content {
+    padding: 2rem;
+  }
+
+  .hero h1 {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    text-shadow: 2px 2px 8px #000000;
+  }
+{% endstylesheet %}
+
+
+{% schema %}
+{
+  "name": "Homepage hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero heading",
+      "default": "LEVEL UP YOUR COLLECTION"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Hero background image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Homepage hero"
+    }
+  ]
+}
+{% endschema %}
