@@ -5,41 +5,217 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/product
 {% endcomment %}
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
-</div>
-
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
-
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
-
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
+<div class="product-page-wrapper">
+  <div class="product-page">
+    <div class="product-images">
+      {% for image in product.images %}
+        {% render 'image', class: 'product-image', image: image %}
       {% endfor %}
-    </select>
+    </div>
 
-    <input type="text" name="quantity" min="1" value="1">
+    <div class="product-details">
+      <div class="product-info">
+        <h1>{{ product.title }}</h1>
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
+        <div class="product-price-stock">
+          <p>{{ product.price | money }}</p>
+
+          {% if product.selected_or_first_available_variant.inventory_management == 'shopify' %}
+            <p class="product-stock">In stock: {{ product.selected_or_first_available_variant.inventory_quantity }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="product-form">
+        {% form 'product', product %}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+
+          <input
+            type="number"
+            name="quantity"
+            min="1"
+            value="1"
+          >
+
+          <input type="submit" value="Add to cart">
+
+          {{ form | payment_button }}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+
+  <div class="product-description">
+    <h2>Product Description</h2>
+    {{ product.description }}
+  </div>
 </div>
+
+{% stylesheet %}
+  .product-page-wrapper {
+    background-color: #15013f;
+    min-height: 100vh;
+    padding: 3rem 2rem;
+  }
+
+  .product-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .product-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .product-image {
+    width: 100%;
+    max-width: 600px;
+    background-color: #091a68;
+    border: 6px groove #00f5ff;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .product-details {
+    background-color: #091a68;
+    border: 6px groove #00f5ff;
+    padding: 2.5rem;
+    color: #ffffff;
+  }
+
+  .product-info h1 {
+    color: #ff00ff;
+    -webkit-text-stroke: 0.7px #00f5ff;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-info p {
+    color: #00f5ff;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+  }
+
+  .product-form {
+    margin-top: 3rem;
+  }
+
+  .product-form input[type='number'] {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: #15013f;
+    color: #ffffff;
+    border: 2px solid #00f5ff;
+    font-size: 1.6rem;
+    border-radius: 0;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .product-form input[type='submit'] {
+    width: 100%;
+    padding: 1.5rem;
+    background-color: #00f5ff;
+    color: #091a68;
+    border: 2px solid #00f5ff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .product-form input[type='submit']:hover {
+    background-color: #ff00ff;
+    color: #ffffff;
+    box-shadow: 0 0 12px #00f5ff;
+  }
+
+  .product-description {
+    background-color: #091a68;
+    border: 3px groove #00f5ff;
+    padding: 3rem;
+    margin-top: 3rem;
+    color: #ffffff;
+  }
+
+  .product-description h2 {
+    color: #ff00ff;
+    -webkit-text-stroke: 0.7px #00f5ff;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-description p {
+    color: #ffffff;
+    font-size: 1.6rem;
+    line-height: 1.7;
+  }
+
+  .product-form .shopify-payment-button__more-options {
+    color: #00f5ff;
+    text-decoration: none;
+  }
+
+  .product-form .shopify-payment-button__more-options:hover {
+    color: #ff00ff;
+    text-decoration: underline;
+  }
+
+  .product-price-stock {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .product-stock {
+    color: #00f5ff !important;
+    font-size: 1.2rem !important;
+  }
+
+  @media screen and (max-width: 800px) {
+    .product-page-wrapper {
+      padding: 2rem 1rem;
+    }
+
+    .product-page {
+      grid-template-columns: 1fr;
+    }
+
+    .product-image {
+      max-width: 100%;
+    }
+
+    .product-details {
+      padding: 1.5rem;
+    }
+
+    .product-info h1 {
+      font-size: 2.4rem;
+    }
+
+    .product-description {
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
