@@ -58,6 +58,26 @@
         <div class="cart-summary">
           <h2>Order Summary</h2>
 
+          {% assign free_shipping_limit = 49900 %}
+          {% assign amount_remaining = free_shipping_limit | minus: cart.total_price %}
+          {% assign progress = cart.total_price | times: 100.0 | divided_by: free_shipping_limit %}
+          {% assign progress = progress | at_most: 100 %}
+
+          <div class="free-shipping">
+            {% if cart.total_price >= free_shipping_limit %}
+              <p>You have unlocked free shipping!</p>
+            {% else %}
+              <p>You are {{ amount_remaining | money }} away from free shipping.</p>
+            {% endif %}
+
+            <div class="free-shipping-bar">
+              <div
+                class="free-shipping-progress"
+                style="width: {{ progress }}%"
+              ></div>
+            </div>
+          </div>
+
           <p>
             Subtotal:
             <span>{{ cart.total_price | money }}</span>
@@ -259,6 +279,24 @@
   .cart-empty a {
     color: #00f5ff;
     text-decoration: none;
+  }
+
+  .free-shipping {
+    margin-bottom: 2rem;
+  }
+
+  .free-shipping-bar {
+    width: 100%;
+    height: 14px;
+    background-color: black;
+    border-radius: 10px;
+    border: 2px solid #00f5ff;
+  }
+
+  .free-shipping-progress {
+    height: 100%;
+    background-color:  #ff00ff;
+    border-radius: 10px;
   }
 
   @media screen and (max-width: 1000px) {
