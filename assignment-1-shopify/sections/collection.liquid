@@ -26,11 +26,17 @@
             crop: 'center'
           %}
         {% endif %}
-        <div class="collection-product_content">
-          <p id= "product_name">{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
-      </div>
+        
+       <div class="collection-product-content">
+  <h2 class="collection-product-title">
+    {{ product.title | escape | link_to: product.url }}
+  </h2>
+
+  <p class="collection-product-price">
+    {{ product.price | money }}
+  </p>
+</div>
+</div>
     {% endfor %}
 
     {{ paginate | default_pagination }}
@@ -53,6 +59,20 @@
 .collection-title {
   margin-bottom: 2rem;
   color: white;
+  text-align: center;
+}
+
+.collection-product-title a {
+  color: #ff00ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  -webkit-text-stroke: 0.5px #00F5FF;
+}
+
+.collection-product-title a:hover {
+  color: #00F5FF;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .collection-products {
@@ -62,9 +82,10 @@
     padding: 3rem 2rem;
   }
 
-.collection_product_content {
+.collection-product-content {
   padding: 1rem;
   color: white;
+  text-align: center;
 }
 
 .collection-product {
@@ -74,8 +95,15 @@
 }
 
 
-.collection_product_content p {
+.collection-product-content p {
   margin: 0.5rem 0;
+}
+
+.collection-product-price {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #00f5ff;
+  margin: 0;
 }
 
 {% endstylesheet %}
